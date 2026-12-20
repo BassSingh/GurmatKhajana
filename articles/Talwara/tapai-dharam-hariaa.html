@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>GurmatKhajana • ਤਪੈ ਧਰਮੁ ਹਾਰਿਆ</title>
+  <link rel="icon" type="image/png" href="/images/logo/favicon.png">
+
+  <link rel="stylesheet" href="/fonts/fonts.css">
+
+  <style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#050505;
+    color:white;
+    font-family:'Inter','Noto Serif Gurmukhi',sans-serif;
+    overflow-x:hidden;
+}
+
+/* MULTI-COLOUR BACKGROUND GLOW */
+
+body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+
+    background:
+    radial-gradient(circle at 12% 18%, rgba(212,164,44,0.10), transparent 28%),
+    radial-gradient(circle at 88% 35%, rgba(58,111,216,0.10), transparent 30%),
+    radial-gradient(circle at 30% 85%, rgba(255,140,0,0.07), transparent 32%);
+
+    pointer-events:none;
+    z-index:-1;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+/* NAVBAR */
+
+.navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:999;
+
+    padding:22px 6%;
+
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+
+    background:linear-gradient(to bottom, rgba(0,0,0,0.92), rgba(0,0,0,0.2));
+    backdrop-filter:blur(12px);
+
+    border-bottom:1px solid rgba(255,255,255,0.06);
+}
+
+.navbar::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-1px;
+    width:100%;
+    height:1px;
+
+    background:linear-gradient(90deg,
+    transparent,
+    #ff8c00,
+    #d4a42c,
+    #3a6fd8,
+    transparent);
+
+    opacity:0.5;
+}
+
+.nav-links{
+    display:flex;
+    gap:35px;
+}
+
+.nav-links a{
+    font-family:'Inter',sans-serif;
+    font-size:0.82rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:#ddd;
+    position:relative;
+    transition:0.3s ease;
+}
+
+.nav-links a::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:0;
+    height:2px;
+    background:linear-gradient(90deg, #ff8c00, #d4a42c);
+    transition:0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+    color:#d4a42c;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after{
+    width:100%;
+}
+
+/* TOP LOGO */
+
+.top-main-logo{
+    position:fixed;
+    top:14px;
+    left:40px;
+    z-index:1001;
+}
+
+.top-main-logo img{
+    width:150px;
+    height:auto;
+    display:block;
+    filter:drop-shadow(0 0 20px rgba(212,164,44,0.15));
+}
+
+/* HERO */
+
+.hero{
+    position:relative;
+    min-height:80vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+    isolation:isolate;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.90)),
+    url('/images/gallery/siteimages/tal.jpeg') center/cover fixed;
+}
+
+.hero::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at center, transparent 5%, rgba(0,0,0,0.72) 100%);
+    backdrop-filter:blur(2px);
+}
+
+.hero::after{
+    content:'';
+    position:absolute;
+    inset:0;
+
+    background:
+    radial-gradient(circle at 35% 50%, rgba(255,140,0,0.12), transparent 40%),
+    radial-gradient(circle at 65% 50%, rgba(58,111,216,0.12), transparent 40%);
+
+    z-index:1;
+    pointer-events:none;
+}
+
+.hero-content{
+    position:relative;
+    z-index:10;
+
+    width:100%;
+    max-width:1100px;
+
+    text-align:center;
+
+    padding:100px 20px 60px;
+}
+
+.main-logo img{
+    display:block;
+    width:100%;
+    max-width:520px;
+    height:auto;
+    margin:0 auto 30px;
+    filter:drop-shadow(0 4px 25px rgba(0,0,0,0.75));
+}
+
+.article-label{
+    display:inline-block;
+
+    padding:8px 22px;
+    margin-bottom:24px;
+
+    border-radius:50px;
+    border:1px solid rgba(255,140,0,0.35);
+    background:rgba(255,140,0,0.08);
+
+    color:#ffa94d;
+    font-family:'Inter',sans-serif;
+    font-size:0.75rem;
+    letter-spacing:4px;
+    text-transform:uppercase;
+}
+
+.hero-content h1{
+    font-family:'Noto Serif Gurmukhi','Cinzel',serif;
+    font-size:4rem;
+    line-height:1.5;
+    padding-top:0.15em;
+
+    background:linear-gradient(135deg, #f3d27a, #d4a42c 45%, #ff8c00);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    margin-bottom:22px;
+}
+
+.article-meta{
+    color:#d0d0d0;
+    font-size:1.05rem;
+    letter-spacing:1px;
+    line-height:1.8;
+    max-width:760px;
+    margin:0 auto;
+}
+
+.article-meta::after{
+    content:'';
+    display:block;
+    width:90px;
+    height:2px;
+    margin:22px auto 0;
+    background:linear-gradient(90deg, #ff8c00, #d4a42c, #3a6fd8);
+}
+
+/* ARTICLE BODY */
+
+.article-wrapper{
+    width:100%;
+    max-width:950px;
+    margin:auto;
+    padding:90px 30px 120px;
+}
+
+.featured-image{
+    position:relative;
+    width:100%;
+    height:620px;
+
+    border-radius:30px;
+    overflow:hidden;
+
+    margin-bottom:55px;
+
+    border:1px solid rgba(255,153,51,0.25);
+    box-shadow:0 25px 60px rgba(0,0,0,0.45),
+               0 0 60px rgba(255,140,0,0.08);
+}
+
+.featured-image::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    height:3px;
+    background:linear-gradient(90deg, #ff8c00, #d4a42c, #3a6fd8);
+    z-index:2;
+}
+
+.featured-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.article-content{
+    font-size:1.2rem;
+    line-height:2.4;
+    color:#e2e2e2;
+}
+
+.article-content p{
+    margin-bottom:40px;
+}
+
+#punjabi-content p{
+    font-family:'Noto Serif Gurmukhi',serif;
+}
+
+.byline{
+    text-align:center;
+    color:#d4a42c;
+    font-size:1.05rem;
+    letter-spacing:1px;
+    margin-bottom:45px !important;
+}
+
+/* LANGUAGE SWITCHER */
+
+.language-switcher{
+    display:flex;
+    gap:15px;
+    justify-content:center;
+    margin-bottom:60px;
+    flex-wrap:wrap;
+}
+
+.language-switcher button{
+    padding:14px 32px;
+    border-radius:50px;
+
+    background:rgba(212,164,44,0.08);
+    color:#d4a42c;
+
+    font-family:'Inter','Noto Serif Gurmukhi',sans-serif;
+    font-size:1rem;
+    font-weight:600;
+
+    cursor:pointer;
+
+    border:1px solid rgba(212,164,44,0.3);
+
+    transition:0.3s ease;
+}
+
+.language-switcher button:hover{
+    border-color:rgba(255,140,0,0.6);
+    background:rgba(255,140,0,0.12);
+}
+
+.language-switcher button.active{
+    background:linear-gradient(90deg, #ff8c00, #d4a42c);
+    border-color:transparent;
+    color:#000;
+    box-shadow:0 8px 25px rgba(255,140,0,0.25);
+}
+
+/* GURBANI BLOCK */
+
+.gurbani-block{
+    position:relative;
+    margin:10px 0 50px;
+    padding:44px 46px 36px;
+
+    border-radius:24px;
+    overflow:hidden;
+
+    background:
+    radial-gradient(circle at top right, rgba(255,140,0,0.08), transparent 50%),
+    linear-gradient(135deg, rgba(18,18,18,0.96), rgba(8,8,8,0.98));
+
+    border:1px solid rgba(212,164,44,0.25);
+    text-align:center;
+}
+
+.gurbani-block::before{
+    content:'';
+    position:absolute;
+    top:0;
+    bottom:0;
+    left:0;
+    width:3px;
+    background:linear-gradient(to bottom, #ff8c00, #d4a42c, #3a6fd8);
+}
+
+.gurbani-block .salok-heading{
+    font-family:'Noto Serif Gurmukhi',serif;
+    font-size:1.15rem;
+    color:#ffa94d;
+    letter-spacing:1px;
+    margin-bottom:22px;
+}
+
+.gurbani-block .line{
+    margin-bottom:18px;
+}
+
+.gurbani-block .gurmukhi{
+    display:block;
+    font-family:'Noto Serif Gurmukhi',serif;
+    font-size:1.3rem;
+    line-height:2;
+    color:#f3d27a;
+}
+
+.gurbani-block .translation{
+    display:block;
+    font-family:'EB Garamond',serif;
+    font-style:italic;
+    font-size:1.1rem;
+    line-height:1.8;
+    color:#bdbdbd;
+    margin-top:2px;
+}
+
+.gurbani-block .ang-ref{
+    margin-top:26px;
+    font-family:'Noto Serif Gurmukhi','Inter',serif;
+    font-size:0.95rem;
+    color:#9a9a9a;
+    letter-spacing:1px;
+}
+
+/* FOOTNOTE */
+
+.footnote-ref{
+    color:#ffa94d;
+    font-size:0.75em;
+    vertical-align:super;
+    line-height:0;
+}
+
+.footnotes{
+    margin-top:10px;
+    padding-top:22px;
+    border-top:1px solid rgba(212,164,44,0.2);
+}
+
+.footnotes p{
+    font-size:1rem;
+    color:#aaa;
+    line-height:1.9;
+    margin-bottom:0 !important;
+}
+
+/* SECTION DIVIDER */
+
+.section-divider{
+    text-align:center;
+    font-size:1.4rem;
+    letter-spacing:10px;
+    margin:70px 0 30px;
+
+    background:linear-gradient(90deg, #ff8c00, #d4a42c, #3a6fd8);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* ATTRIBUTION */
+
+.attribution{
+    margin-top:50px;
+    padding:35px 40px;
+
+    border-radius:24px;
+    border:1px solid rgba(58,111,216,0.25);
+    border-left:3px solid #3a6fd8;
+
+    background:rgba(58,111,216,0.05);
+}
+
+.attribution p{
+    color:#aaa;
+    font-size:1rem;
+    line-height:1.9;
+    margin-bottom:0;
+}
+
+/* BACK BUTTON */
+
+.back-home{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    margin-top:60px;
+    padding:16px 34px;
+
+    border-radius:50px;
+
+    background:linear-gradient(90deg, #ff8c00, #d4a42c);
+    color:#000;
+    font-family:'Inter',sans-serif;
+    font-size:1rem;
+    font-weight:600;
+
+    box-shadow:0 8px 25px rgba(255,140,0,0.25);
+
+    transition:0.3s ease;
+}
+
+.back-home:hover{
+    transform:translateY(-3px);
+}
+
+/* FOOTER */
+
+footer{
+    position:relative;
+    padding:40px 20px;
+    text-align:center;
+    color:#888;
+}
+
+footer::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:80%;
+    height:1px;
+
+    background:linear-gradient(90deg,
+    transparent,
+    #ff8c00,
+    #d4a42c,
+    #3a6fd8,
+    transparent);
+
+    opacity:0.4;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+.navbar{
+    padding:18px 20px;
+}
+
+.nav-links{
+    gap:16px;
+}
+
+.nav-links a{
+    font-size:0.62rem;
+    letter-spacing:1px;
+}
+
+.top-main-logo{
+    display:none;
+}
+
+.hero{
+    min-height:70vh;
+    background-attachment:scroll;
+}
+
+.hero-content{
+    padding-top:100px;
+}
+
+.main-logo img{
+    max-width:250px;
+}
+
+.hero-content h1{
+    font-size:2.2rem;
+}
+
+.article-wrapper{
+    padding:60px 20px 90px;
+}
+
+.featured-image{
+    height:340px;
+    border-radius:24px;
+}
+
+.article-content{
+    font-size:1rem;
+    line-height:2.2;
+}
+
+.gurbani-block{
+    padding:32px 22px 28px 26px;
+}
+
+.gurbani-block .gurmukhi{
+    font-size:1.1rem;
+}
+
+.gurbani-block .translation{
+    font-size:1rem;
+}
+
+.language-switcher button{
+    width:100%;
+}
+
+.attribution{
+    padding:28px 24px;
+}
+
+.back-home{
+    width:100%;
+}
+
+footer{
+    font-size:0.85rem;
+    line-height:1.7;
+}
+
+}
+
+  </style>
+</head>
+
+<body>
+
+<!-- TOP LOGO -->
+
+<div class="top-main-logo">
+  <img src="/images/logo/logo.png" alt="GurmatKhajana Logo">
+</div>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+  <div class="nav-links">
+    <a href="/index.html">Home</a>
+    <a href="/about.html">About</a>
+    <a href="/articles/index.html" class="active">Articles</a>
+    <a href="/jeevani/index.html">Jeevani</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <div class="main-logo">
+      <img src="/images/logo/logo.png" alt="GurmatKhajana Logo">
+    </div>
+
+    <div class="article-label">
+      GurmatKhajana Article
+    </div>
+
+    <h1>ਤਪੈ ਧਰਮੁ ਹਾਰਿਆ</h1>
+
+    <div class="article-meta">
+      The Tapa of Goindwal and Guru Amardas Ji's Langar
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ARTICLE -->
+
+<section class="article-wrapper">
+
+  <div class="featured-image">
+    <img src="/images/gallery/siteimages/Talwara6.jpeg" alt="Goindwal Sahib">
+  </div>
+
+  <div class="article-content">
+
+    <!-- LANGUAGE SWITCHER -->
+
+    <div class="language-switcher">
+
+      <button onclick="showPunjabi()" id="paBtn" class="active">
+        ਪੰਜਾਬੀ
+      </button>
+
+      <button onclick="showEnglish()" id="enBtn">
+        English
+      </button>
+
+    </div>
+
+    <!-- PUNJABI CONTENT -->
+
+    <div id="punjabi-content">
+
+      <p class="byline">[ਭਾਈ ਜੋਗਿੰਦਰ ਸਿੰਘ ਜੀ ਤਲਵਾੜਾ]</p>
+
+      <p>
+        ਗੋਇੰਦਵਾਲ ਸਾਹਿਬ ਵਿਖੇ ਜਦੋਂ ਬਾਉਲੀ ਬਣ ਕੇ ਤਿਆਰ ਹੋ ਗਈ ਤਾਂ ਵਾਹਿਗੁਰੂ ਦੇ ਸੁਕਰਾਨੇ ਵਜੋਂ ਵੱਡੇ ਪਧਰ ਤੇ ਸਤਿਸੰਗ ਸਮਾਗਮ ਕੀਤਾ ਗਿਆ, ਜਿਸ ਵਿਚ ਦੂਰੋਂ ਦੂਰੋਂ ਸੰਗਤਾਂ ਇਕੱਠੀਆਂ ਹੋਈਆਂ।
+      </p>
+
+      <p>
+        ਸੰਗਤਾਂ ਲਈ ਗੁਰੂ ਕਾ ਲੰਗਰ ਤਾਂ ਸਦਾ ਹੀ ਚਾਲੂ ਰਹਿੰਦਾ ਸੀ। ਜਾਤਿ-ਅਭਿਮਾਨੀਆਂ ਦਾ ਪਾਜ ਉਘੇੜਨ ਲਈ ਇਸ ਸਮੇਂ ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ ਵਲੋਂ ਇਕ ਸੁਆਦਲਾ ਢੰਗ ਵਰਤਿਆ ਗਿਆ। ਗੁਰੂ ਜੀ ਵਲੋਂ ਖੁਲ੍ਹੀ ਸੂਚਨਾ ਦਿਤੀ ਗਈ ਕਿ ਜਿਹੜਾ ਕੋਈ ਵਿਅਕਤੀ ਗੁਰੂ ਕੇ ਲੰਗਰ ਵਿਚੋਂ ਪਰਸ਼ਾਦਾ ਛਕੇਗਾ, ਉਸ ਨੂੰ ਇਕ ਰੁਪਿਆ<span class="footnote-ref">*</span> ਦੱਛਣਾ ਵਜੋਂ ਮਿਲੇਗਾ। ਬਹੁਤ ਸਾਰੇ ਉੱਚੀ ਜਾਤ ਦੀਆਂ ਟਾਹਰਾਂ ਮਾਰਨ ਵਾਲੇ ਪਖੰਡੀ ਸਵਾਦਲੇ ਪਦਾਰਥਾਂ ਤੇ ਦੱਛਣਾ ਦੀ ਮੋਟੀ ਰਕਮ ਦੇ ਲਾਲਚ ਵਿਚ ਆ ਕੇ ਲੰਗਰ ਵਿਚ ਪ੍ਰਸ਼ਾਦਾ ਛਕ ਗਏ।
+      </p>
+
+      <p>
+        ਗੋਇੰਦਵਾਲ ਵਿਚ ਇਕ ਤਪਾ ਰਹਿੰਦਾ ਸੀ। ਇਸ ਨੇ ਆਪਣੀ ਪ੍ਰਭਤਾ ਦਾ ਬੜਾ ਪਰਪੰਚ ਰਚਿਆ ਹੋਇਆ ਸੀ। ਲੋਕਾਂ ਵਿਚ ਆਪਣੇ ਚੇਲਿਆਂ ਦੁਆਰਾ ਵੱਡਾ ਕਰਾਮਾਤੀ ਹੋਣਾ ਧੁਮਾ ਰਖਿਆ ਸੀ, ਪਰ ਅੰਦਰੋਂ ਸਖਣਾ ਹੀ ਸੀ। ਗੁਰੂ ਮਹਾਰਾਜ ਵਲੋਂ ਸਰਬੱਤ ਪ੍ਰਾਣੀ ਮਾਤਰ ਲਈ ਲੰਗਰ ਦੀ ਚਲਦੀ ਰੀਤੀ ਨੂੰ ਸ਼ਾਸਤਰਾਂ ਦੇ ਵਿਰੁਧ ਦਸ ਕੇ ਇਹ ਤਪਾ ਜ਼ਾਤ-ਅਭਿਮਾਨੀ ਬ੍ਰਾਹਮਣਾਂ ਅਤੇ ਖਤਰੀਆਂ ਨੂੰ ਚੁਕ-ਚੁਕਾਈ ਕਰਦਾ ਰਹਿੰਦਾ ਸੀ।
+      </p>
+
+      <p>
+        ਤਪਾ ਲੋਕ-ਲਾਜ ਕਾਰਨ ਲੰਗਰ ਛਕਣ ਨਾ ਆਇਆ। ਗੁਰੂ ਪਾਤਸ਼ਾਹ ਨੇ ਦੱਛਣਾ ਦੀ ਰਕਮ ਵਧਾ ਕੇ ਇਕ ਮੋਹਰ ਕਰ ਦਿਤੀ ਤਾਂ ਤਪਾ ਲੋਭ-ਲਹਿਰ ਵਿਚ ਵਹਿ ਗਿਆ। ਆਪ ਭਾਵੇਂ ਨਾ ਆਇਆ, ਪਰ ਆਪਣਾ ਪੁਤਰ ਭੇਜ ਦਿਤਾ। ਪਰ ਜਿਸ ਵੇਲੇ ਉਹ ਪੁਜਾ, ਪੰਗਤਾਂ ਲਗ ਚੁਕੀਆਂ ਸਨ ਤੇ ਦਰਵਾਜ਼ੇ ਬੰਦ ਸਨ। ਲੋਭ ਲਹਿਰ ਵਿਚ ਹਲਕਾਏ ਹੋਏ ਨੇ ਪੁਤਰ ਨੂੰ ਪੁੱਠੇ ਪਾਸਿਓਂ ਕੋਠਿਓਂ ਟਪਾ ਕੇ ਅੰਦਰ ਭੇਜ ਦਿਤਾ। ਵਿਚਾਰੇ ਦੀ ਕੋਠਾ ਟਪਦਿਆਂ ਲੱਤ ਟੁਟ ਗਈ। ਇਹ ਘਟਨਾ ਸਾਰੇ ਨਗਰ ਵਿਚ ਧੁੰਮ ਗਈ। ਨਗਰ ਦੇ ਮੁਖੀ ਲੋਕਾਂ ਨੂੰ ਜਦੋਂ ਪਤਾ ਲਗਾ ਤਾਂ ਤਪੇ ਦੀ ਕਰਤੂਤ ਤੇ ਬੜੇ ਹੱਸੇ। ਤਪੇ ਦੀ ਅਸਲੀਅਤ ਉਘੜ ਗਈ ਤੇ ਸਾਰਿਆਂ ਨੇ ਉਸ ਤੇ ਫਿਟਕਾਰਾਂ ਪਾਈਆਂ। ਵਾਰ ਗਉੜੀ ਵਿਚ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ ਨੇ ਇਸ ਬਿਰਤਾਂਤ ਵਲ ਇਉਂ ਸੰਕੇਤ ਕੀਤਾ ਹੈ—
+      </p>
+
+      <div class="gurbani-block">
+        <div class="salok-heading">ਸਲੋਕ ਮ꞉ ੪ ॥</div>
+        <div class="line"><span class="gurmukhi">ਤਪਾ ਨ ਹੋਵੈ ਅੰਦ੍ਰਹੁ ਲੋਭੀ ਨਿਤ ਮਾਇਆ ਨੋ ਫਿਰੈ ਜਜਮਾਲਿਆ ॥</span></div>
+        <div class="line"><span class="gurmukhi">ਅਗੋਦੇ ਸਦਿਆ ਸਤੈ ਦੀ ਭਿਖਿਆ ਲਏ ਨਾਹੀ ਪਿਛੋਦੇ ਪਛੁਤਾਇਕੈ ਆਣਿ ਤਪੈ ਪੁਤੁ ਵਿਚਿ ਬਹਾਲਿਆ ॥</span></div>
+        <div class="line"><span class="gurmukhi">ਪੰਚ ਲੋਗ ਸਭਿ ਹਸਣ ਲਗੇ ਤਪਾ ਲੋਭਿ ਲਹਰਿ ਹੈ ਗਾਲਿਆ ॥</span></div>
+        <div class="line"><span class="gurmukhi">ਜਿਥੈ ਥੋੜਾ ਧਨੁ ਵੇਖੈ ਤਿਥੈ ਤਪਾ ਭਿਟੈ ਨਾਹੀ ਧਨਿ ਬਹੁਤੈ ਡਿਠੈ ਤਪੈ ਧਰਮੁ ਹਾਰਿਆ ॥</span></div>
+        <div class="line"><span class="gurmukhi">ਭਾਈ ਏਹੁ ਤਪਾ ਨ ਹੋਵੀ ਬਗੁਲਾ ਹੈ ਬਹਿ ਸਾਧ ਜਨਾ ਵੀਚਾਰਿਆ ॥</span></div>
+        <div class="line"><span class="gurmukhi">ਸਤ ਪੁਰਖ ਕੀ ਤਪਾ ਨਿੰਦਾ ਕਰੈ ਸੰਸਾਰੈ ਕੀ ਉਸਤਤਿ ਵਿਚਿ ਹੋਵੈ ਏਤੁ ਦੋਖੈ ਤਪਾ ਦਯਿ ਮਾਰਿਆ ॥</span></div>
+        <div class="line"><span class="gurmukhi">ਮਹਾ ਪੁਰਖਾਂ ਕੀ ਨਿੰਦਾ ਕਾ ਵੇਖੁ ਜਿ ਤਪੇ ਨੋ ਫਲੁ ਲਗਾ ਸਭੁ ਗਇਆ ਤਪੇ ਕਾ ਘਾਲਿਆ ॥</span></div>
+        <div class="line"><span class="gurmukhi">ਬਾਹਰਿ ਬਹੈ ਪੰਚਾ ਵਿਚਿ ਤਪਾ ਸਦਾਏ ॥</span></div>
+        <div class="line"><span class="gurmukhi">ਅੰਦਰਿ ਬਹੈ ਤਪਾ ਪਾਪ ਕਮਾਏ ॥</span></div>
+        <div class="line"><span class="gurmukhi">ਹਰਿ ਅੰਦਰਲਾ ਪਾਪੁ ਪੰਚਾ ਨੋ ਉਘਾ ਕਰਿ ਵੇਖਾਲਿਆ ॥</span></div>
+        <div class="line"><span class="gurmukhi">ਧਰਮਰਾਇ ਜਮਕੰਕਰਾ ਨੋ ਆਖਿ ਛਡਿਆ ਏਸੁ ਤਪੇ ਨੋ ਤਿਥੈ ਖੜਿ ਪਾਇਅਹੁ ਜਿਥੈ ਮਹਾ ਮਹਾਂ ਹਤਿਆਰਿਆ ॥</span></div>
+        <div class="line"><span class="gurmukhi">ਫਿਰਿ ਏਸੁ ਤਪੇ ਦੈ ਮੁਹਿ ਕੋਈ ਲਗਹੁ ਨਾਹੀ ਏਹੁ ਸਤਿਗੁਰਿ ਹੈ ਫਿਟਕਾਰਿਆ ॥</span></div>
+        <div class="line"><span class="gurmukhi">ਹਰਿ ਕੈ ਦਰਿ ਵਰਤਿਆ ਸੁ ਨਾਨਕਿ ਆਖਿ ਸੁਣਾਇਆ ॥</span></div>
+        <div class="line"><span class="gurmukhi">ਸੋ ਬੂਝੈ ਜੁ ਦਯਿ ਸਵਾਰਿਆ ॥੧॥</span></div>
+        <div class="ang-ref">[ਪੰਨਾ ੩੧੫-੧੬]</div>
+      </div>
+
+      <div class="footnotes">
+        <p>*ਉਸ ਸਮੇਂ ਰੁਪਏ ਦੀ ਬੜੀ ਮਹਾਨਤਾ ਸੀ।</p>
+      </div>
+
+      <div class="attribution">
+        <p>
+          ਇਹ ਲੇਖ 'ਸੂਰਾ' ਅੰਮ੍ਰਿਤਸਰ, ਅਗਸਤ ੧੯੯੩ (ਪੰਨਾ ੪੬) ਵਿੱਚੋਂ ਲਿਆ ਗਿਆ ਹੈ, ਲੇਖਕ ਭਾਈ ਜੋਗਿੰਦਰ ਸਿੰਘ ਜੀ ਤਲਵਾੜਾ।
+        </p>
+      </div>
+
+    </div>
+
+    <!-- ENGLISH CONTENT -->
+
+    <div id="english-content" style="display:none;">
+
+      <p class="byline">[Bhai Joginder Singh Talwara Ji]</p>
+
+      <p>
+        Once the Baoli at Goindwal Sahib had been completed, a grand Satsang Samagam was held in gratitude to Waheguru, and sangats gathered from near and far.
+      </p>
+
+      <p>
+        Guru Ka Langar was always open to the sangat. On this occasion, Guru Amardas Ji devised a clever way to expose those who prided themselves on their caste. Guru Ji openly announced that anyone who ate parshada in the Guru's langar would be given one rupee<span class="footnote-ref">*</span> as dakshina. Many hypocrites who loudly paraded their high caste were lured by the delicious food and the generous dakshina, and came and ate in the langar.
+      </p>
+
+      <p>
+        In Goindwal there lived a Tapa, a self-styled ascetic, who had built up an elaborate show of his own holiness. Through his followers he had spread his fame as a great worker of miracles, yet within he was hollow. Claiming that the Guru's tradition of langar, open to every human being alike, went against the Shastras, he kept stirring up the caste-proud Brahmins and Khatris.
+      </p>
+
+      <p>
+        Fearing what people would say, the Tapa stayed away from the langar. But when Guru Patshah raised the dakshina to a gold mohar, he was carried away by greed. Though he still would not come himself, he sent his son. By the time the boy arrived, however, the pangats were already seated and the doors had been closed. Crazed with greed, the Tapa had his son climb over the roof at the back and get inside that way. Jumping down from the roof, the poor boy broke his leg. Word of it spread through the whole town. When the town's leading men heard what the Tapa had done, they roared with laughter. His true nature laid bare, he was scorned by everyone. In Vaar Gauri, Guru Ram Das Ji refers to this very episode—
+      </p>
+
+      <div class="gurbani-block">
+        <div class="salok-heading">ਸਲੋਕ ਮ꞉ ੪ ॥ <br><span class="translation">Salok, Fourth Guru</span></div>
+        <div class="line">
+          <span class="gurmukhi">ਤਪਾ ਨ ਹੋਵੈ ਅੰਦ੍ਰਹੁ ਲੋਭੀ ਨਿਤ ਮਾਇਆ ਨੋ ਫਿਰੈ ਜਜਮਾਲਿਆ ॥</span>
+          <span class="translation">He is no true Tapa; he is greedy within, and wanders after Maya day and night like a leper.</span>
+        </div>
+        <div class="line">
+          <span class="gurmukhi">ਅਗੋਦੇ ਸਦਿਆ ਸਤੈ ਦੀ ਭਿਖਿਆ ਲਏ ਨਾਹੀ ਪਿਛੋਦੇ ਪਛੁਤਾਇਕੈ ਆਣਿ ਤਪੈ ਪੁਤੁ ਵਿਚਿ ਬਹਾਲਿਆ ॥</span>
+          <span class="translation">When first invited, he refused the offering given in good faith; later, full of regret, the Tapa brought his son and seated him among the gathering.</span>
+        </div>
+        <div class="line">
+          <span class="gurmukhi">ਪੰਚ ਲੋਗ ਸਭਿ ਹਸਣ ਲਗੇ ਤਪਾ ਲੋਭਿ ਲਹਰਿ ਹੈ ਗਾਲਿਆ ॥</span>
+          <span class="translation">All the elders began to laugh: the Tapa has been consumed by the wave of greed.</span>
+        </div>
+        <div class="line">
+          <span class="gurmukhi">ਜਿਥੈ ਥੋੜਾ ਧਨੁ ਵੇਖੈ ਤਿਥੈ ਤਪਾ ਭਿਟੈ ਨਾਹੀ ਧਨਿ ਬਹੁਤੈ ਡਿਠੈ ਤਪੈ ਧਰਮੁ ਹਾਰਿਆ ॥</span>
+          <span class="translation">Where he sees only a little wealth, the Tapa will not even go near; but at the sight of great wealth, the Tapa has gambled away his dharam.</span>
+        </div>
+        <div class="line">
+          <span class="gurmukhi">ਭਾਈ ਏਹੁ ਤਪਾ ਨ ਹੋਵੀ ਬਗੁਲਾ ਹੈ ਬਹਿ ਸਾਧ ਜਨਾ ਵੀਚਾਰਿਆ ॥</span>
+          <span class="translation">O brother, this is no Tapa but a heron; so the holy ones, sitting together, have judged.</span>
+        </div>
+        <div class="line">
+          <span class="gurmukhi">ਸਤ ਪੁਰਖ ਕੀ ਤਪਾ ਨਿੰਦਾ ਕਰੈ ਸੰਸਾਰੈ ਕੀ ਉਸਤਤਿ ਵਿਚਿ ਹੋਵੈ ਏਤੁ ਦੋਖੈ ਤਪਾ ਦਯਿ ਮਾਰਿਆ ॥</span>
+          <span class="translation">The Tapa slanders the True Guru and joins in praising the world; for this sin the Lord has struck him down.</span>
+        </div>
+        <div class="line">
+          <span class="gurmukhi">ਮਹਾ ਪੁਰਖਾਂ ਕੀ ਨਿੰਦਾ ਕਾ ਵੇਖੁ ਜਿ ਤਪੇ ਨੋ ਫਲੁ ਲਗਾ ਸਭੁ ਗਇਆ ਤਪੇ ਕਾ ਘਾਲਿਆ ॥</span>
+          <span class="translation">Behold the reward the Tapa has reaped for slandering the great: everything he had ever worked for is lost.</span>
+        </div>
+        <div class="line">
+          <span class="gurmukhi">ਬਾਹਰਿ ਬਹੈ ਪੰਚਾ ਵਿਚਿ ਤਪਾ ਸਦਾਏ ॥</span>
+          <span class="translation">Outside, sitting among the elders, he calls himself a Tapa;</span>
+        </div>
+        <div class="line">
+          <span class="gurmukhi">ਅੰਦਰਿ ਬਹੈ ਤਪਾ ਪਾਪ ਕਮਾਏ ॥</span>
+          <span class="translation">but behind closed doors, the Tapa commits sins.</span>
+        </div>
+        <div class="line">
+          <span class="gurmukhi">ਹਰਿ ਅੰਦਰਲਾ ਪਾਪੁ ਪੰਚਾ ਨੋ ਉਘਾ ਕਰਿ ਵੇਖਾਲਿਆ ॥</span>
+          <span class="translation">The Lord has exposed his hidden sin for all the elders to see.</span>
+        </div>
+        <div class="line">
+          <span class="gurmukhi">ਧਰਮਰਾਇ ਜਮਕੰਕਰਾ ਨੋ ਆਖਿ ਛਡਿਆ ਏਸੁ ਤਪੇ ਨੋ ਤਿਥੈ ਖੜਿ ਪਾਇਅਹੁ ਜਿਥੈ ਮਹਾ ਮਹਾਂ ਹਤਿਆਰਿਆ ॥</span>
+          <span class="translation">Dharam Rai has ordered his messengers of death: take this Tapa and cast him among the very worst of murderers.</span>
+        </div>
+        <div class="line">
+          <span class="gurmukhi">ਫਿਰਿ ਏਸੁ ਤਪੇ ਦੈ ਮੁਹਿ ਕੋਈ ਲਗਹੁ ਨਾਹੀ ਏਹੁ ਸਤਿਗੁਰਿ ਹੈ ਫਿਟਕਾਰਿਆ ॥</span>
+          <span class="translation">Let no one ever look upon this Tapa's face again; he has been cursed by the Satguru.</span>
+        </div>
+        <div class="line">
+          <span class="gurmukhi">ਹਰਿ ਕੈ ਦਰਿ ਵਰਤਿਆ ਸੁ ਨਾਨਕਿ ਆਖਿ ਸੁਣਾਇਆ ॥</span>
+          <span class="translation">What has come to pass in the Court of the Lord, Nanak has spoken and proclaimed.</span>
+        </div>
+        <div class="line">
+          <span class="gurmukhi">ਸੋ ਬੂਝੈ ਜੁ ਦਯਿ ਸਵਾਰਿਆ ॥੧॥</span>
+          <span class="translation">He alone understands this, whom the Lord has blessed and adorned. ||1||</span>
+        </div>
+        <div class="ang-ref">[Ang 315–316]</div>
+      </div>
+
+      <div class="footnotes">
+        <p>*In those days, a rupee was worth a great deal.</p>
+      </div>
+
+      <div class="attribution">
+        <p>
+          This article first appeared in 'Sooraa', Amritsar, August 1993 (page 46). Written by Bhai Joginder Singh Talwara Ji.
+        </p>
+      </div>
+
+    </div>
+
+    <a href="/articles/Talwara/index.html" class="back-home">
+      ← Back To Talwara Ji Articles
+    </a>
+
+  </div>
+
+</section>
+
+<footer>
+  © 2026 GurmatKhajana.com • The Living Archive of Gursikh Legacy • AKJUK 🙏
+</footer>
+
+<script>
+
+function showPunjabi(){
+    document.getElementById('punjabi-content').style.display = 'block';
+    document.getElementById('english-content').style.display = 'none';
+    document.getElementById('paBtn').classList.add('active');
+    document.getElementById('enBtn').classList.remove('active');
+}
+
+function showEnglish(){
+    document.getElementById('punjabi-content').style.display = 'none';
+    document.getElementById('english-content').style.display = 'block';
+    document.getElementById('enBtn').classList.add('active');
+    document.getElementById('paBtn').classList.remove('active');
+}
+
+</script>
+
+</body>
+</html>
